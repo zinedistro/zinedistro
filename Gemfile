@@ -51,6 +51,7 @@ group :development do
   gem 'guard-rspec', require: false
   gem 'newrelic_rpm'
   gem 'overcommit'
+  gem 'planetscale_rails'
   gem 'rb-fchange', require: false
   gem 'rb-fsevent', require: false
   gem 'rb-inotify', require: false

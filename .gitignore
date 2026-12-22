@@ -51,5 +51,8 @@ config/skylight.yml
 yarn-debug.log*
 .yarn-integrity
 
+# Ignore pscale CLI configuration
+.pscale.yml
+
 /app/assets/builds/*
 !/app/assets/builds/.keep
