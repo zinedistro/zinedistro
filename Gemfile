@@ -1,29 +1,29 @@
+# frozen_string_literal: true
+
 ruby ENV['CUSTOM_RUBY_VERSION'] || `cat .ruby-version`.chomp
 source 'https://rubygems.org'
 
 gem 'rails'
 
-gem 'activeadmin', '~> 1.0.0.pre4'
+gem 'activeadmin'
 gem 'bower-rails'
 gem 'carrierwave'
-gem 'coffee-rails', '~> 4.1.0'
-gem 'devise', '~> 3.5.1'
-gem 'draper', '~> 2.1.0'
+gem 'coffee-rails'
+gem 'devise'
+gem 'draper'
 gem 'fog-aws'
-gem 'haml', '~> 4.0.4'
-gem 'kaminari', '~> 0.16.1'
+gem 'kaminari'
 gem 'mini_magick'
-gem 'newrelic_rpm', group: [:development]
-gem 'nokogiri', '> 1.6.6.4'
-gem 'pg', '~> 0.18.1'
+gem 'nokogiri'
+gem 'pg'
 gem 'puma'
 gem 'rack-timeout'
-gem 'responders', '~> 2.0'
-gem 'sass-rails', '~> 5.0.1'
-gem 'uglifier', '~> 2.7.0'
-gem 'unf', '~> 0.1.4'
-gem 'utf8-cleaner'
+gem 'responders'
+gem 'sass-rails'
 gem 'select2-rails'
+gem 'uglifier'
+gem 'unf'
+gem 'utf8-cleaner'
 
 group :test, :development do
   gem 'capybara'
@@ -31,8 +31,8 @@ group :test, :development do
   gem 'factory_girl_rails'
   gem 'faker'
   gem 'pry'
-  gem 'rspec-rails'
   gem 'rb-readline'
+  gem 'rspec-rails'
 end
 
 group :test do
@@ -46,28 +46,25 @@ group :test do
 end
 
 group :development do
-  # gem 'coffee-rails-source-maps'
-  # gem 'sass-rails-source-maps'
   gem 'bullet'
   gem 'foreman'
   gem 'guard'
   gem 'guard-livereload'
   gem 'guard-rspec', require: false
+  gem 'newrelic_rpm'
   gem 'overcommit'
   gem 'rb-fchange', require: false
   gem 'rb-fsevent', require: false
   gem 'rb-inotify', require: false
-  gem 'rubocop', '~> 0.49.1', require: false
+  gem 'rubocop', require: false
   gem 'spring'
   gem 'spring-commands-rspec'
-  gem 'travis'
 end
 
 group :production do
-  gem 'skylight'
-  gem 'rails_12factor'
   gem 'bugsnag'
-  gem 'heroku_rails_deflate'
-  gem 'readthis'
   gem 'hiredis'
+  gem 'rails_12factor'
+  gem 'readthis'
+  gem 'skylight'
 end

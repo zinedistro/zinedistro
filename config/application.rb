@@ -17,6 +17,7 @@ end
 module ZineDistro
   # ZineDistro configuration
   class Application < Rails::Application
+
     config.generators do |g|
       g.test_framework(:rspec,
                        fixtures: true,
@@ -62,8 +63,11 @@ module ZineDistro
     # Enable escaping HTML in JSON.
     config.active_support.escape_html_entities_in_json = true
 
+    config.load_defaults 7.0
+
     config.i18n.available_locales = [:en]
     config.i18n.default_locale = :en
+
     # This is necessary if your schema can't be completely dumped by the schema
     # dumper, like if you have constraints or database-specific column types
     # config.active_record.schema_format = :sql
@@ -81,9 +85,5 @@ module ZineDistro
     config.assets.paths << Rails.root.join('vendor',
                                            'assets',
                                            'bower_components')
-
-    # Don't suppress Active Record errors raised within after_rollback or
-    # after_commit callbacks
-    config.active_record.raise_in_transactional_callbacks = true
   end
 end
