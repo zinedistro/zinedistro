@@ -52,12 +52,20 @@ group :development do
   gem 'newrelic_rpm'
   gem 'overcommit'
   gem 'planetscale_rails'
+  gem 'prettier_print', require: false
   gem 'rb-fchange', require: false
   gem 'rb-fsevent', require: false
   gem 'rb-inotify', require: false
   gem 'rubocop', require: false
+  gem 'rubocop-config-prettier', require: false
+  gem 'rubocop-performance', require: false
+  gem 'rubocop-rails', require: false
+  gem 'rubocop-rspec', require: false
   gem 'spring'
   gem 'spring-commands-rspec'
+  gem 'syntax_tree', require: false
+  gem 'syntax_tree-haml', require: false
+  gem 'syntax_tree-rbs', require: false
 end
 
 group :production do
