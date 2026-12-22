@@ -281,6 +281,7 @@ GEM
     minitest (5.22.3)
     multi_json (1.15.0)
     mutex_m (0.2.0)
+    mysql2 (0.5.6)
     nenv (0.3.0)
     net-imap (0.4.10)
       date
@@ -309,8 +310,6 @@ GEM
     parser (3.3.0.5)
       ast (~> 2.4.1)
       racc
-    pg (1.7.1-arm64-darwin)
-    pg (1.7.1-x86_64-linux)
     poltergeist (1.18.1)
       capybara (>= 2.1, < 4)
       cliver (~> 0.3.1)
@@ -515,10 +514,10 @@ DEPENDENCIES
   hiredis
   kaminari
   mini_magick
+  mysql2
   newrelic_rpm
   nokogiri
   overcommit
-  pg
   poltergeist
   pry
   puma
