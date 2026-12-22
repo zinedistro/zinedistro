@@ -176,11 +176,11 @@ GEM
     excon (0.109.0)
     execjs (2.10.2)
       json (>= 2)
-    factory_girl (4.9.0)
-      activesupport (>= 3.0.0)
-    factory_girl_rails (4.9.0)
-      factory_girl (~> 4.9.0)
-      railties (>= 3.0.0)
+    factory_bot (6.4.6)
+      activesupport (>= 5.0.0)
+    factory_bot_rails (6.4.3)
+      factory_bot (~> 6.4)
+      railties (>= 5.0.0)
     faker (3.2.3)
       i18n (>= 1.8.11, < 2)
     ffi (1.16.3)
@@ -519,7 +519,7 @@ DEPENDENCIES
   devise
   dotenv-rails
   draper
-  factory_girl_rails
+  factory_bot_rails
   faker
   fog-aws
   foreman
