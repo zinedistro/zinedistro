@@ -6,7 +6,6 @@ require 'active_record/railtie'
 require 'action_controller/railtie'
 require 'action_mailer/railtie'
 # require 'active_resource/railtie'
-require 'sprockets/railtie'
 
 Bundler.require(:default, Rails.env)
 
@@ -17,6 +16,7 @@ end
 module ZineDistro
   # ZineDistro configuration
   class Application < Rails::Application
+
     config.generators do |g|
       g.test_framework(:rspec,
                        fixtures: true,
@@ -27,9 +27,7 @@ module ZineDistro
                        feature_specs: true)
       g.fixture_replacement :factory_girl, dir: 'spec/factories'
       g.helper false
-      g.template_engine :haml
       g.stylesheets false
-      g.stylesheet_engine = :sass
     end
 
     # Settings in config/environments/* take precedence over those specified
@@ -56,35 +54,16 @@ module ZineDistro
     # Configure sensitive parameters which will be filtered from the log file.
     config.filter_parameters += [:password]
 
-    # Use SQL instead of Active Record's schema dumper when creating the
-    # database.
-    config.active_record.schema_format = :sql
-
     # Enable escaping HTML in JSON.
     config.active_support.escape_html_entities_in_json = true
 
+    config.load_defaults 7.0
+
     config.i18n.available_locales = [:en]
     config.i18n.default_locale = :en
+
     # This is necessary if your schema can't be completely dumped by the schema
     # dumper, like if you have constraints or database-specific column types
     # config.active_record.schema_format = :sql
-
-    # Version of your assets, change this if you want to expire all your assets
-    config.assets.enabled = true
-    config.assets.version = '1.0'
-    config.assets.initialize_on_precompile = false
-
-    # Add the fonts to asset pipeline
-    config.assets.paths << Rails.root.join('app', 'assets', 'fonts')
-    config.assets.precompile += %w( .svg .eot .woff .ttf )
-
-    # Add assets packaged by bower to asset pipeline
-    config.assets.paths << Rails.root.join('vendor',
-                                           'assets',
-                                           'bower_components')
-
-    # Don't suppress Active Record errors raised within after_rollback or
-    # after_commit callbacks
-    config.active_record.raise_in_transactional_callbacks = true
   end
 end

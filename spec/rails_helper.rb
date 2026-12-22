@@ -1,4 +1,5 @@
 require 'webmock/rspec'
+
 if ENV['COVERAGE'] || ENV['CI']
   require 'simplecov'
   SimpleCov.start 'rails' do
@@ -19,8 +20,6 @@ if ENV['COVERAGE'] || ENV['CI']
 end
 
 require 'spec_helper'
-
-require File.expand_path('../../config/environment', __FILE__)
 require 'rspec/rails'
 require 'shoulda/matchers'
 require 'capybara/rspec'
@@ -49,8 +48,8 @@ end
 RSpec.configure do |config|
   config.include Capybara::DSL
 
-  # Use create :factory instead of FactoryGirl.create :factory
-  config.include FactoryGirl::Syntax::Methods
+  # Use create :factory instead of FactoryBot.create :factory
+  config.include FactoryBot::Syntax::Methods
 
   # Prevent Rspec-Rails from implicitly wrapping tests in database transactions
   config.use_transactional_fixtures = false
